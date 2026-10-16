@@ -1,0 +1,132 @@
+{
+  "durian": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "gerutu": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "jelutong": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "keranji": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "keruing": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "machang": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "medang": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "perupok": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "sesendok": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  },
+  "sinpoh": {
+    "display_name": "TODO",
+    "botanical_name": "TODO",
+    "description": "TODO from approved source",
+    "sources": [
+      {
+        "title": "TODO",
+        "url": "TODO",
+        "attribution": "TODO",
+        "approved_by": "TODO"
+      }
+    ]
+  }
+}

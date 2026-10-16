@@ -1,0 +1,39 @@
+# KenalKayu project context
+
+KenalKayu is a research prototype web app that recognises images of 10 tropical
+wood species from CAIRO samples. It is NOT a general wood identifier.
+
+## Stack
+- Training: Python 3.10+, TensorFlow/Keras (transfer learning), scikit-learn, pandas, matplotlib
+- Backend: FastAPI + Uvicorn, Pydantic, Pillow
+- Frontend: React (Vite), plain CSS or Tailwind, fetch API
+- Tests: pytest (backend/ml), Vitest + React Testing Library (frontend)
+
+## Species (class order must never change)
+01 durian, 02 gerutu, 03 jelutong, 04 keranji, 05 keruing,
+06 machang, 07 medang, 08 perupok, 09 sesendok, 10 sinpoh
+
+## Hard rules
+1. Data is split BY PHYSICAL SAMPLE (sample_code), never by image. Images from
+   the same sample must be in only one of train/validation/test. If patches are
+   cropped from an image, they inherit that image's split.
+2. Never edit or overwrite files in data/raw. Write processed copies elsewhere.
+3. Never commit images, datasets, or model weights to Git. Respect .gitignore.
+4. Augmentation applies to the training set only.
+5. The test set is used only for final evaluation, not for tuning.
+6. Every training run is reproducible: fixed seeds, config file, pinned
+   dependencies, and an entry in the experiment log.
+7. Do not claim recognition beyond the 10 species and the collected data.
+8. Do not invent species information or sources; load them from a JSON file I supply.
+9. Write clear docstrings, type hints, and small functions. Add tests for logic.
+10. If something is ambiguous, state your assumption in a comment and continue.
+11.Create a readme file also that will be published so that other user can read the intructions and get to know all about the project clearly.
+
+## Layout
+kenalkayu/
+  data/raw/  data/processed/  data/metadata/   (not in Git)
+  ml/        (training, evaluation, export)
+  backend/   (FastAPI app)
+  frontend/  (React app)
+  models/    (exported model + class_names.json, not in Git)
+  reports/   docs/   experiments/

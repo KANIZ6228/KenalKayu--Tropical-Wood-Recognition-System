@@ -1,0 +1,1 @@
+"""KenalKayu FastAPI application."""

@@ -1,0 +1,37 @@
+# Reproducible training configuration for the 10 CAIRO tropical wood species.
+image_size: [224, 224]
+batch_size: 32
+seed: 42
+
+learning_rates:
+  classifier: 0.001
+  fine_tuning: 0.00001
+
+epochs:
+  frozen_backbone: 20
+  fine_tuning: 10
+
+backbone: MobileNetV2
+dropout: 0.3
+fine_tune_layers: 20
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  metadata: data/metadata
+  models: models
+  reports: reports
+  experiments: experiments
+
+# This order is part of the model contract and must not change.
+class_order:
+  - durian
+  - gerutu
+  - jelutong
+  - keranji
+  - keruing
+  - machang
+  - medang
+  - perupok
+  - sesendok
+  - sinpoh
