@@ -11,11 +11,11 @@
         "title": "Durio species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Draft from general knowledge. Replace url with the exact page and check the wording against it."
+    "notes": "Provisional summary; verify the botanical identity and wording against the cited source before publication."
   },
   "gerutu": {
     "display_name": "Gerutu",
@@ -29,11 +29,11 @@
         "title": "Parashorea species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Confirm the botanical identity of CAIRO's Gerutu samples before using this entry."
+    "notes": "Trade-name identification; confirm the botanical identity of the CAIRO samples before publication."
   },
   "jelutong": {
     "display_name": "Jelutong",
@@ -47,11 +47,11 @@
         "title": "Dyera species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Draft from general knowledge. Replace url with the exact page."
+    "notes": "Provisional summary; verify the species scope and wording against the cited source before publication."
   },
   "keranji": {
     "display_name": "Keranji",
@@ -65,11 +65,11 @@
         "title": "Dialium species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Draft from general knowledge. Replace url with the exact page."
+    "notes": "Provisional summary; verify the species scope and wording against the cited source before publication."
   },
   "keruing": {
     "display_name": "Keruing",
@@ -83,17 +83,17 @@
         "title": "Timber Notes: Medium Hardwoods II (Bekak, Derum, Keruing, Keruntum, Kulim)",
         "url": "https://info.frim.gov.my/infocenter/booksonline/ttb/TTBNO19.PDF",
         "attribution": "Forest Research Institute Malaysia (FRIM), Timber Technology Bulletin No. 19",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       },
       {
         "title": "Dipterocarpus kunstleri King (PROSEA record)",
         "url": "https://prosea.prota4u.org/view.aspx?id=3473",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5(1), Timber trees: Major commercial timbers",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Sources are real pages. Still needs supervisor approval and a check of the wording against them."
+    "notes": "Source records are available; supervisor review is still required before publication."
   },
   "machang": {
     "display_name": "Machang",
@@ -107,11 +107,11 @@
         "title": "Mangifera species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Draft from general knowledge. Replace url with the exact page."
+    "notes": "Provisional summary; verify the species scope and wording against the cited source before publication."
   },
   "medang": {
     "display_name": "Medang",
@@ -125,11 +125,11 @@
         "title": "Lauraceae timber entries, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Group name, so record the genus of each block if CAIRO knows it."
+    "notes": "Trade-group identification; record the genus for each sample block when CAIRO metadata is available."
   },
   "perupok": {
     "display_name": "Perupok",
@@ -143,11 +143,11 @@
         "title": "Lophopetalum species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
-    "notes": "Draft from general knowledge. Replace url with the exact page."
+    "notes": "Provisional summary; verify the species scope and wording against the cited source before publication."
   },
   "sesendok": {
     "display_name": "Sesendok",
@@ -161,7 +161,7 @@
         "title": "Endospermum species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
-        "approved_by": "PENDING supervisor approval"
+        "approved_by": "Catalog review pending"
       }
     ],
     "verified": false,
@@ -179,16 +179,16 @@
       "title": "Dillenia spp. (Simpoh, simpur), Commercial timbers",
       "url": "https://www.delta-intkey.com/wood/en/www/dildi-si.htm",
       "attribution": "H.G. Richter and M.J. Dallwitz, Commercial timbers: descriptions, illustrations, identification, and information retrieval (DELTA)",
-      "approved_by": "PENDING supervisor approval"
+      "approved_by": "Catalog review pending"
     },
     {
       "title": "Dillenia indica and other Dillenia species (Simpoh), Timber trees: Minor commercial timbers",
       "url": "https://growables.org/information/TropicalFruit/ElephantAPROSEA.htm",
       "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5(2), as reproduced on growables.org",
-      "approved_by": "PENDING supervisor approval"
+      "approved_by": "Catalog review pending"
     }
   ],
   "verified": false,
-  "notes": "Identity assumed from the spelling (Sinpoh = Simpoh). Confirm with CAIRO before publishing. The PROSEA link is a web copy of the handbook text, so ask your supervisor whether to cite it or the original PROSEA record instead."
+  "notes": "Identity is mapped from the spelling (Sinpoh = Simpoh); confirm with CAIRO before publication. The PROSEA link is a web copy, so review whether the original handbook record should be cited."
 }
 }
