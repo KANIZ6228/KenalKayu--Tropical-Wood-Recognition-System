@@ -12,7 +12,7 @@ $backend = Start-Process `
 
 Write-Host "Starting KenalKayu frontend on http://127.0.0.1:5173 ..."
 $frontend = Start-Process `
-    -FilePath "npm" `
+    -FilePath "npm.cmd" `
     -ArgumentList "run", "dev", "--", "--host", "127.0.0.1" `
     -WorkingDirectory (Join-Path $root "frontend") `
     -PassThru

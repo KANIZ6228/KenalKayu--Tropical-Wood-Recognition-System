@@ -41,8 +41,13 @@ class SpeciesInfo(BaseModel):
 
     display_name: str = Field(min_length=1)
     botanical_name: str = Field(min_length=1)
+    family: str | None = Field(default=None, min_length=1)
+    wood_type: str | None = Field(default=None, min_length=1)
     description: str = Field(min_length=1)
+    common_uses: list[str] = Field(default_factory=list)
     sources: list[SpeciesSource] = Field(default_factory=list)
+    verified: bool = False
+    notes: str | None = None
 
     @field_validator("description")
     @classmethod

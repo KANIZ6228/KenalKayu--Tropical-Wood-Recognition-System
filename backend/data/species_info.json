@@ -1,132 +1,188 @@
 {
   "durian": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Durian",
+    "botanical_name": "Durio spp.",
+    "family": "Malvaceae",
+    "wood_type": "Hardwood",
+    "description": "Durian timber comes from Durio trees, which are better known for their fruit. It is generally a lightweight to medium-weight hardwood used mainly for light construction and interior work.",
+    "common_uses": ["Light construction", "Interior work"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Durio species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Draft from general knowledge. Replace url with the exact page and check the wording against it."
   },
   "gerutu": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Gerutu",
+    "botanical_name": "Parashorea spp.",
+    "family": "Dipterocarpaceae",
+    "wood_type": "Hardwood",
+    "description": "Gerutu is a trade name for timber from Parashorea trees in the dipterocarp family. It is a hardwood generally used for general construction and joinery.",
+    "common_uses": ["General construction", "Joinery"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Parashorea species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Confirm the botanical identity of CAIRO's Gerutu samples before using this entry."
   },
   "jelutong": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Jelutong",
+    "botanical_name": "Dyera costulata (also Dyera polyphylla)",
+    "family": "Apocynaceae",
+    "wood_type": "Hardwood",
+    "description": "Jelutong comes from Dyera trees. The wood is pale, light, soft and fine-textured, and is valued for carving, mouldings and pattern making. The trees also yield a latex known as jelutong gum.",
+    "common_uses": ["Carving", "Mouldings", "Pattern making"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Dyera species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Draft from general knowledge. Replace url with the exact page."
   },
   "keranji": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Keranji",
+    "botanical_name": "Dialium spp.",
+    "family": "Fabaceae",
+    "wood_type": "Hardwood",
+    "description": "Keranji comes from Dialium trees in the legume family. It is generally a heavy, hard and durable hardwood used for heavy construction, piling and flooring.",
+    "common_uses": ["Heavy construction", "Piling", "Flooring"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Dialium species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Draft from general knowledge. Replace url with the exact page."
   },
   "keruing": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Keruing",
+    "botanical_name": "Dipterocarpus spp.",
+    "family": "Dipterocarpaceae",
+    "wood_type": "Hardwood",
+    "description": "Keruing is a trade name for timber from Dipterocarpus trees, with about 31 species in Peninsular Malaysia. It is a moderately heavy to heavy hardwood used for general medium to heavy construction. Many species contain an oleo-resin, which can make the wood less suitable for painted or sun-exposed work.",
+    "common_uses": ["Medium to heavy construction"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "Timber Notes: Medium Hardwoods II (Bekak, Derum, Keruing, Keruntum, Kulim)",
+        "url": "https://info.frim.gov.my/infocenter/booksonline/ttb/TTBNO19.PDF",
+        "attribution": "Forest Research Institute Malaysia (FRIM), Timber Technology Bulletin No. 19",
+        "approved_by": "PENDING supervisor approval"
+      },
+      {
+        "title": "Dipterocarpus kunstleri King (PROSEA record)",
+        "url": "https://prosea.prota4u.org/view.aspx?id=3473",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5(1), Timber trees: Major commercial timbers",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Sources are real pages. Still needs supervisor approval and a check of the wording against them."
   },
   "machang": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Machang",
+    "botanical_name": "Mangifera spp.",
+    "family": "Anacardiaceae",
+    "wood_type": "Hardwood",
+    "description": "Machang timber comes from Mangifera trees, relatives of the mango. It is generally a light to medium-weight hardwood used for light construction, planking and packing.",
+    "common_uses": ["Light construction", "Planking", "Packing"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Mangifera species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Draft from general knowledge. Replace url with the exact page."
   },
   "medang": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Medang",
+    "botanical_name": "Several Lauraceae genera (for example Litsea, Phoebe, Alseodaphne)",
+    "family": "Lauraceae",
+    "wood_type": "Hardwood",
+    "description": "Medang is a trade group covering several genera of the laurel family. Appearance and density vary between species, and the timber is generally used for general construction and furniture.",
+    "common_uses": ["General construction", "Furniture"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Lauraceae timber entries, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Group name, so record the genus of each block if CAIRO knows it."
   },
   "perupok": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Perupok",
+    "botanical_name": "Lophopetalum spp.",
+    "family": "Celastraceae",
+    "wood_type": "Hardwood",
+    "description": "Perupok comes from Lophopetalum trees. It is generally a light to medium-weight hardwood used mostly for general light construction.",
+    "common_uses": ["Light construction"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Lophopetalum species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Draft from general knowledge. Replace url with the exact page."
   },
   "sesendok": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
-    "description": "TODO from approved source",
+    "display_name": "Sesendok",
+    "botanical_name": "Endospermum spp.",
+    "family": "Euphorbiaceae",
+    "wood_type": "Hardwood",
+    "description": "Sesendok comes from Endospermum trees. It is generally a lightweight, pale hardwood with low natural durability, used for packing, light construction and ceilings.",
+    "common_uses": ["Packing", "Light construction", "Ceilings"],
     "sources": [
       {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "TODO"
+        "title": "TODO: Endospermum species page, Plant Resources of South-East Asia (Timber trees)",
+        "url": "https://prosea.prota4u.org/",
+        "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "The drawer label spells it Sesendok (SS)."
   },
   "sinpoh": {
-    "display_name": "TODO",
-    "botanical_name": "TODO",
+    "display_name": "Sinpoh",
+    "botanical_name": "TODO: confirm identity with CAIRO (possibly Dillenia spp.)",
+    "family": "TODO",
+    "wood_type": "Hardwood",
     "description": "TODO from approved source",
+    "common_uses": [],
     "sources": [
       {
         "title": "TODO",
         "url": "TODO",
         "attribution": "TODO",
-        "approved_by": "TODO"
+        "approved_by": "PENDING supervisor approval"
       }
-    ]
+    ],
+    "verified": false,
+    "notes": "Identity unconfirmed. Do not publish this entry until CAIRO confirms the species."
   }
 }
