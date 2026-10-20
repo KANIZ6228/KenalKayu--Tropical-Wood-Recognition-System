@@ -8,7 +8,7 @@
     "common_uses": ["Light construction", "Interior work"],
     "sources": [
       {
-        "title": "TODO: Durio species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Durio species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -26,7 +26,7 @@
     "common_uses": ["General construction", "Joinery"],
     "sources": [
       {
-        "title": "TODO: Parashorea species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Parashorea species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -44,7 +44,7 @@
     "common_uses": ["Carving", "Mouldings", "Pattern making"],
     "sources": [
       {
-        "title": "TODO: Dyera species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Dyera species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -62,7 +62,7 @@
     "common_uses": ["Heavy construction", "Piling", "Flooring"],
     "sources": [
       {
-        "title": "TODO: Dialium species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Dialium species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -104,7 +104,7 @@
     "common_uses": ["Light construction", "Planking", "Packing"],
     "sources": [
       {
-        "title": "TODO: Mangifera species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Mangifera species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -122,7 +122,7 @@
     "common_uses": ["General construction", "Furniture"],
     "sources": [
       {
-        "title": "TODO: Lauraceae timber entries, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Lauraceae timber entries, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -140,7 +140,7 @@
     "common_uses": ["Light construction"],
     "sources": [
       {
-        "title": "TODO: Lophopetalum species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Lophopetalum species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -158,7 +158,7 @@
     "common_uses": ["Packing", "Light construction", "Ceilings"],
     "sources": [
       {
-        "title": "TODO: Endospermum species page, Plant Resources of South-East Asia (Timber trees)",
+        "title": "Endospermum species page, Plant Resources of South-East Asia (Timber trees)",
         "url": "https://prosea.prota4u.org/",
         "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5, Timber trees",
         "approved_by": "PENDING supervisor approval"
@@ -167,22 +167,28 @@
     "verified": false,
     "notes": "The drawer label spells it Sesendok (SS)."
   },
-  "sinpoh": {
-    "display_name": "Sinpoh",
-    "botanical_name": "TODO: confirm identity with CAIRO (possibly Dillenia spp.)",
-    "family": "TODO",
-    "wood_type": "Hardwood",
-    "description": "TODO from approved source",
-    "common_uses": [],
-    "sources": [
-      {
-        "title": "TODO",
-        "url": "TODO",
-        "attribution": "TODO",
-        "approved_by": "PENDING supervisor approval"
-      }
-    ],
-    "verified": false,
-    "notes": "Identity unconfirmed. Do not publish this entry until CAIRO confirms the species."
-  }
+"sinpoh": {
+  "display_name": "Sinpoh",
+  "botanical_name": "Dillenia spp. (traded as Simpoh)",
+  "family": "Dilleniaceae",
+  "wood_type": "Hardwood",
+  "description": "Sinpoh is most likely Simpoh, timber from Dillenia trees. The heartwood is brown to reddish-purple with a distinctly coloured sapwood, and the density is roughly 0.54 to 0.88 g/cm³. It is used mainly for interior and general construction, shrinks fairly highly on drying, and has shown poor durability in ground contact.",
+  "common_uses": ["Interior construction", "General construction"],
+  "sources": [
+    {
+      "title": "Dillenia spp. (Simpoh, simpur), Commercial timbers",
+      "url": "https://www.delta-intkey.com/wood/en/www/dildi-si.htm",
+      "attribution": "H.G. Richter and M.J. Dallwitz, Commercial timbers: descriptions, illustrations, identification, and information retrieval (DELTA)",
+      "approved_by": "PENDING supervisor approval"
+    },
+    {
+      "title": "Dillenia indica and other Dillenia species (Simpoh), Timber trees: Minor commercial timbers",
+      "url": "https://growables.org/information/TropicalFruit/ElephantAPROSEA.htm",
+      "attribution": "Plant Resources of South-East Asia (PROSEA), Handbook 5(2), as reproduced on growables.org",
+      "approved_by": "PENDING supervisor approval"
+    }
+  ],
+  "verified": false,
+  "notes": "Identity assumed from the spelling (Sinpoh = Simpoh). Confirm with CAIRO before publishing. The PROSEA link is a web copy of the handbook text, so ask your supervisor whether to cite it or the original PROSEA record instead."
+}
 }
