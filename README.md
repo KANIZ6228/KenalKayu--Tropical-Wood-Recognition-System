@@ -59,7 +59,7 @@ explore reference information and approved sources for the predicted species.
 - `POST /predict` accepts an image and returns a structured prediction.
 - Image checks for file type, dimensions, file size, blur, and near-uniform
   images.
-- Configurable confidence threshold; the current inference contract uses `0.77`.
+- Configurable confidence threshold; the current inference contract uses `0.60`.
 - MobileNetV2 backbone with 224 x 224 input preprocessing.
 - Training, evaluation, split generation, audit, threshold selection, and model
   export scripts under [`ml/`](ml/).

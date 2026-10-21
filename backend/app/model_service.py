@@ -22,7 +22,7 @@ class ModelService:
         self.model: tf.keras.Model | Any | None = None
         self.class_names: list[str] = []
         self.image_size: tuple[int, int] = (224, 224)
-        self.threshold = 0.8
+        self.threshold = 0.6
         self.preprocess_name = ""
         self.model_version = "unloaded"
 
