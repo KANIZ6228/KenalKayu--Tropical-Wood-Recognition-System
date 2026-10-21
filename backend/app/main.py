@@ -76,6 +76,7 @@ def create_app(settings: Settings | None = None, model_service: ModelService | N
             return PredictResponse(
                 status="unsupported", message=str(error), top_prediction=None, top3=[],
                 species_info=None, model_version=request.app.state.model_service.model_version,
+                confidence_threshold=request.app.state.model_service.threshold, accepted=None,
             )
         if settings.save_uploads:
             settings.upload_debug_dir.mkdir(parents=True, exist_ok=True)
@@ -88,14 +89,20 @@ def create_app(settings: Settings | None = None, model_service: ModelService | N
         if top.confidence < request.app.state.model_service.threshold:
             return PredictResponse(
                 status="uncertain",
-                message="The model is not confident enough; please provide a clearer image.",
-                top_prediction=top, top3=top3, species_info=None,
+                message=(
+                    "Low confidence — this is the model's best match, "
+                    "but the species is not confirmed."
+                ),
+                top_prediction=top, top3=top3,
+                species_info=request.app.state.species[top.species].model_dump(mode="json"),
                 model_version=request.app.state.model_service.model_version,
+                confidence_threshold=request.app.state.model_service.threshold, accepted=False,
             )
         return PredictResponse(
             status="ok", message="Prediction completed.", top_prediction=top, top3=top3,
             species_info=request.app.state.species[top.species].model_dump(mode="json"),
             model_version=request.app.state.model_service.model_version,
+            confidence_threshold=request.app.state.model_service.threshold, accepted=True,
         )
 
     return application

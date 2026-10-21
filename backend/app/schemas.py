@@ -19,6 +19,8 @@ class PredictResponse(BaseModel):
     top3: list[Prediction]
     species_info: dict[str, Any] | None
     model_version: str
+    confidence_threshold: float
+    accepted: bool | None
     disclaimer: str = "Research prototype for 10 species only."
 
 

@@ -48,6 +48,8 @@ class ModelService:
             raise RuntimeError(f"Could not load inference model/config: {error}") from error
         if len(self.image_size) != 2 or any(value <= 0 for value in self.image_size):
             raise RuntimeError("Inference configuration image_size must contain two positive integers.")
+        if not 0 <= self.threshold <= 1:
+            raise RuntimeError("Inference configuration confidence_threshold must be between 0 and 1.")
         output_shape = self.model.output_shape
         output_count = output_shape[-1] if isinstance(output_shape, tuple) else None
         if output_count != len(self.class_names):
@@ -78,5 +80,16 @@ class ModelService:
         if self.model is None:
             raise RuntimeError("Model service is not loaded.")
         probabilities = np.asarray(self.model.predict(self._preprocess(image), verbose=0))[0]
+        if probabilities.shape != (len(self.class_names),):
+            raise RuntimeError(
+                "Model prediction shape does not match inference class_names: "
+                f"prediction={probabilities.shape}, classes={len(self.class_names)}."
+            )
+        if (
+            not np.isfinite(probabilities).all()
+            or np.any(probabilities < 0)
+            or not np.isclose(probabilities.sum(), 1.0, atol=1e-4)
+        ):
+            raise RuntimeError("Model returned invalid class probabilities; expected a finite softmax distribution.")
         indices = np.argsort(probabilities)[::-1][:3]
         return [(self.class_names[int(index)], float(probabilities[index])) for index in indices]

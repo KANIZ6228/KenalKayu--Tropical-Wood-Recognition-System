@@ -9,6 +9,8 @@ const validResult = {
   top3: [{ species: 'durian', confidence: 0.91 }, { species: 'gerutu', confidence: 0.05 }, { species: 'jelutong', confidence: 0.04 }],
   species_info: { display_name: 'TODO', botanical_name: 'TODO', description: 'TODO from approved source', sources: [{ title: 'TODO', url: 'TODO', attribution: 'TODO', approved_by: 'TODO' }] },
   model_version: 'test',
+  confidence_threshold: 0.6,
+  accepted: true,
 }
 
 function mockFetch(response) {
@@ -36,7 +38,7 @@ test('rejects invalid client upload type', () => {
 
 test.each([
   ['ok', validResult, 'Recognition complete'],
-  ['uncertain', { ...validResult, status: 'uncertain', message: 'Not confident', species_info: null }, 'Uncertain prediction'],
+  ['uncertain', { ...validResult, status: 'uncertain', message: 'Low confidence — this is the model’s best match, but the species is not confirmed.', accepted: false }, 'Best match — low confidence'],
   ['unsupported', { ...validResult, status: 'unsupported', message: 'Image is blurry', top_prediction: null, top3: [], species_info: null }, 'Image unsupported'],
 ])('renders %s result state', async (_state, response, heading) => {
   mockFetch(response)
@@ -44,6 +46,22 @@ test.each([
   upload()
   fireEvent.click(screen.getByRole('button', { name: 'Recognise image' }))
   await waitFor(() => expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument())
+})
+
+test('shows the best match and warning for a low-confidence prediction', async () => {
+  mockFetch({
+    ...validResult,
+    status: 'uncertain',
+    message: 'Low confidence — this is the model’s best match, but the species is not confirmed.',
+    accepted: false,
+  })
+  render(<App />)
+  upload()
+  fireEvent.click(screen.getByRole('button', { name: 'Recognise image' }))
+  expect(await screen.findByRole('heading', { name: 'Best match — low confidence' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'durian' })).toBeInTheDocument()
+  expect(screen.getByText(/best match/)).toBeInTheDocument()
+  expect(screen.getByText(/acceptance threshold: 60%/)).toBeInTheDocument()
 })
 
 test('renders retryable network error', async () => {

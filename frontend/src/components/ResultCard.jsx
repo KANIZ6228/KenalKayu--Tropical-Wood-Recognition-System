@@ -2,14 +2,15 @@ export function ResultCard({ result }) {
   if (!result) return null
   const isSuccess = result.status === 'ok'
   const isUncertain = result.status === 'uncertain'
+  const isUnsupported = result.status === 'unsupported'
   return (
     <section className={`panel result-card ${result.status}`} aria-live="polite" aria-labelledby="result-heading">
       <div className="section-heading">
         <div>
           <p className="eyebrow">Analysis result</p>
-          <h2 id="result-heading">{isSuccess ? 'Recognition complete' : isUncertain ? 'Uncertain prediction' : 'Image unsupported'}</h2>
+          <h2 id="result-heading">{isSuccess ? 'Recognition complete' : isUncertain ? 'Best match — low confidence' : 'Image unsupported'}</h2>
         </div>
-        <span className="status-pill">{result.status}</span>
+        <span className="status-pill">{isUncertain ? 'low confidence' : result.status}</span>
       </div>
       <p className="result-message">{result.message}</p>
       {result.top_prediction && (
@@ -20,6 +21,13 @@ export function ResultCard({ result }) {
           </div>
           <strong>{Math.round(result.top_prediction.confidence * 100)}%</strong>
         </div>
+      )}
+      {result.model_version && (
+        <p className="diagnostic-details">
+          Model: {result.model_version}
+          {typeof result.confidence_threshold === 'number' && ` · acceptance threshold: ${Math.round(result.confidence_threshold * 100)}%`}
+          {!isUnsupported && ` · ${result.accepted ? 'accepted' : 'flagged for review'}`}
+        </p>
       )}
       {result.top_prediction && (
         <div className="confidence-track" aria-label={`Confidence ${Math.round(result.top_prediction.confidence * 100)} percent`}>

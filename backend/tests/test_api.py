@@ -50,7 +50,11 @@ def test_health_and_valid_image(tmp_path):
         assert test_client.get("/health").json() == {"status": "ok", "model_loaded": True}
         response = test_client.post("/predict", files={"file": ("sample.png", image_bytes(), "image/png")})
         assert response.status_code == 200
-        assert response.json()["status"] == "ok"
+        result = response.json()
+        assert result["status"] == "ok"
+        assert result["accepted"] is True
+        assert result["top_prediction"]["species"] == "durian"
+        assert result["confidence_threshold"] == 0.75
 
 
 def test_rejects_corrupt_wrong_type_and_oversized(tmp_path):
@@ -67,5 +71,8 @@ def test_low_confidence_is_uncertain_without_species_info(tmp_path):
     with client(tmp_path, LowConfidenceModel()) as test_client:
         result = test_client.post("/predict", files={"file": ("sample.png", image_bytes(), "image/png")}).json()
         assert result["status"] == "uncertain"
-        assert result["species_info"] is None
+        assert result["accepted"] is False
+        assert result["top_prediction"]["species"] == "durian"
+        assert result["species_info"]["display_name"]
+        assert result["confidence_threshold"] == 0.95
         assert len(result["top3"]) == 3
