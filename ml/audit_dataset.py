@@ -29,7 +29,7 @@ SPECIES = (
     "medang",
     "perupok",
     "sesendok",
-    "sinpoh",
+    "simpoh",
 )
 SPECIES_CODES = {name: f"{index:02d}" for index, name in enumerate(SPECIES, 1)}
 SPECIES_ALIASES = {
@@ -42,7 +42,7 @@ SPECIES_ALIASES = {
     "md": "medang",
     "pp": "perupok",
     "ss": "sesendok",
-    "sh": "sinpoh",
+    "sh": "simpoh",
 }
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 

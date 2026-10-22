@@ -14,7 +14,7 @@ result, any issue, and the test date. Do not upload sensitive images.
 | Valid image of medang |  |  |  |
 | Valid image of perupok |  |  |  |
 | Valid image of sesendok |  |  |  |
-| Valid image of sinpoh |  |  |  |
+| Valid image of simpoh |  |  |  |
 | Image of a non-wood object |  |  |  |
 | Very blurry image |  |  |  |
 | Very small image |  |  |  |

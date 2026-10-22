@@ -70,7 +70,7 @@ export default function App() {
           <UploadPanel file={file} previewUrl={previewUrl} error={uploadError} onFile={chooseFile} onRecognise={recognise} loading={loading} />
           <div className="result-column">
             {networkError ? <div className="panel error-card" role="alert"><h2>Service unavailable</h2><p>{networkError}</p><button className="secondary-button" type="button" onClick={recognise}>Retry</button></div> : <ResultCard result={result} />}
-            {!result && !networkError && <div className="empty-state"><span aria-hidden="true">✦</span><p>Your recognition result will appear here.</p></div>}
+            {!result && !networkError && <div className="empty-state"><span aria-hidden="true"></span><p>Your recognition result will appear here.</p></div>}
           </div>
         </div>
       </main>
