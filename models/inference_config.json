@@ -1,0 +1,20 @@
+{
+  "confidence_threshold": 0.60,
+  "image_size": [
+    224,
+    224
+  ],
+  "preprocess": "MobileNetV2.preprocess_input",
+  "class_names": [
+    "durian",
+    "gerutu",
+    "jelutong",
+    "keranji",
+    "keruing",
+    "machang",
+    "medang",
+    "perupok",
+    "sesendok",
+    "sinpoh"
+  ]
+}
