@@ -46,23 +46,23 @@ explore reference information and approved sources for the predicted species.
 - Drag-and-drop or browse-to-upload image selection.
 - JPG and PNG validation with a 10 MB default upload limit.
 - Local image preview before inference.
-- Clear loading, retry, error, unsupported, and uncertain states.
+- Clear loading, retry, error, unsupported, uncertain, and **out-of-domain** states.
 - Responsive interface with keyboard-accessible upload controls.
 - Supported-species modal for browsing the recognition catalog.
 - Confidence-aware top result and top-three predictions.
 - Species information with botanical name, description, and approved sources.
+- **Wood-themed UI** with timber textures, growth-ring watermark, and wood-block logo.
 
 ### Backend and ML
 
 - `GET /health` reports whether the model is loaded.
 - `GET /species` returns the validated species catalog.
 - `POST /predict` accepts an image and returns a structured prediction.
-- Image checks for file type, dimensions, file size, blur, and near-uniform
-  images.
+- Image checks for file type, dimensions, file size, blur, and near-uniform images.
 - Configurable confidence threshold; the current inference contract uses `0.60`.
+- **Out-of-domain detection** rejects non-wood images (apples, cats, random objects) using entropy and max-probability thresholds.
 - MobileNetV2 backbone with 224 x 224 input preprocessing.
-- Training, evaluation, split generation, audit, threshold selection, and model
-  export scripts under [`ml/`](ml/).
+- Training, evaluation, split generation, audit, threshold selection, and model export scripts under [`ml/`](ml/).
 - Interactive API documentation at `/docs`.
 
 ## Recognised species
@@ -242,6 +242,15 @@ both services. To inspect port 8000 without stopping processes:
 | `GET` | `/species` | Supported species and reference metadata |
 | `POST` | `/predict` | Multipart image prediction using the `file` field |
 
+### Prediction response statuses
+
+| Status | Meaning |
+| --- | --- |
+| `ok` | High-confidence prediction (≥ 0.60) for a known species |
+| `uncertain` | Best match below confidence threshold |
+| `unsupported` | Image failed validation (type, size, blur, etc.) |
+| `out_of_domain` | Image does not match any of the 10 wood species (e.g., apples, cats, random objects) |
+
 For an interactive request builder and response schema, open
 <http://127.0.0.1:8000/docs> after starting the backend.
 
@@ -292,6 +301,12 @@ in [`.env.example`](.env.example).
 | `KENALKAYU_CORS_ORIGINS` | Local Vite origins | Allowed browser origins |
 | `KENALKAYU_MAX_UPLOAD_MB` | `10` | Maximum upload size |
 | `KENALKAYU_SAVE_UPLOADS` | `false` | Explicitly enable debug upload saving |
+| `KENALKAYU_MIN_IMAGE_WIDTH` | `64` | Minimum image width |
+| `KENALKAYU_MIN_IMAGE_HEIGHT` | `64` | Minimum image height |
+| `KENALKAYU_BLUR_THRESHOLD` | `10` | Blur detection threshold |
+| `KENALKAYU_UNIFORM_STD_THRESHOLD` | `3` | Near-uniform image threshold |
+| `KENALKAYU_ENTROPY_THRESHOLD` | `2.5` | OOD detection: entropy threshold (higher = more conservative) |
+| `KENALKAYU_MAX_SOFTMAX_THRESHOLD` | `0.05` | OOD detection: max probability threshold (lower = more conservative) |
 
 The frontend setting is documented in
 [`frontend/.env.example`](frontend/.env.example):
