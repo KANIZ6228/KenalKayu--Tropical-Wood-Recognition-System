@@ -13,7 +13,7 @@ class Prediction(BaseModel):
 
 
 class PredictResponse(BaseModel):
-    status: Literal["ok", "uncertain", "unsupported"]
+    status: Literal["ok", "uncertain", "unsupported", "out_of_domain"]
     message: str
     top_prediction: Prediction | None
     top3: list[Prediction]

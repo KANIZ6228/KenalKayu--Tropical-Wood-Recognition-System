@@ -15,7 +15,7 @@ export function UploadPanel({ file, previewUrl, error, onFile, onRecognise, load
           <p className="eyebrow">Image analysis</p>
           <h2 id="upload-heading">Upload a wood image</h2>
         </div>
-        <span className="step-badge">01</span>
+       
       </div>
       <div
         className="drop-zone"

@@ -1,0 +1,60 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Wood grain pattern -->
+    <pattern id="woodGrain" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#4a3322"/>
+      <!-- Growth rings -->
+      <ellipse cx="60" cy="60" rx="55" ry="48" fill="none" stroke="#5d402e" stroke-width="1.5" opacity="0.6"/>
+      <ellipse cx="60" cy="60" rx="48" ry="42" fill="none" stroke="#6b533d" stroke-width="1" opacity="0.5"/>
+      <ellipse cx="60" cy="60" rx="40" ry="35" fill="none" stroke="#7a5f44" stroke-width="0.8" opacity="0.4"/>
+      <ellipse cx="60" cy="60" rx="32" ry="28" fill="none" stroke="#8a6d50" stroke-width="0.6" opacity="0.3"/>
+      <ellipse cx="60" cy="60" rx="24" ry="21" fill="none" stroke="#9a7d5c" stroke-width="0.5" opacity="0.25"/>
+      <ellipse cx="60" cy="60" rx="16" ry="14" fill="none" stroke="#aa8c68" stroke-width="0.4" opacity="0.2"/>
+      <ellipse cx="60" cy="60" rx="8" ry="7" fill="#b89c74" opacity="0.3"/>
+      <!-- Wood grain lines -->
+      <g stroke="#3d2e22" stroke-width="0.4" opacity="0.4">
+        <path d="M10,20 Q60,25 110,22"/>
+        <path d="M10,35 Q60,38 110,36"/>
+        <path d="M10,50 Q60,52 110,51"/>
+        <path d="M10,65 Q60,68 110,66"/>
+        <path d="M10,80 Q60,82 110,81"/>
+        <path d="M10,95 Q60,97 110,96"/>
+      </g>
+      <!-- Knot hole -->
+      <ellipse cx="85" cy="35" rx="8" ry="6" fill="#2d1e16" opacity="0.5"/>
+      <ellipse cx="85" cy="35" rx="5" ry="4" fill="#3d2e22" opacity="0.4"/>
+      <ellipse cx="85" cy="35" rx="2" ry="1.5" fill="#4a3322" opacity="0.3"/>
+    </pattern>
+    
+    <!-- Bark texture for outer ring -->
+    <pattern id="barkTexture" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#1a120a"/>
+      <g stroke="#2d1e16" stroke-width="0.5" opacity="0.6">
+        <path d="M0,10 Q60,12 120,10"/>
+        <path d="M0,25 Q60,23 120,25"/>
+        <path d="M0,40 Q60,42 120,40"/>
+        <path d="M0,55 Q60,53 120,55"/>
+        <path d="M0,70 Q60,72 120,70"/>
+        <path d="M0,85 Q60,83 120,85"/>
+        <path d="M0,100 Q60,102 120,100"/>
+      </g>
+    </pattern>
+  </defs>
+  
+  <!-- Outer bark ring -->
+  <circle cx="60" cy="60" r="58" fill="url(#barkTexture)"/>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#0d0804" stroke-width="2"/>
+  
+  <!-- Main wood cross-section -->
+  <circle cx="60" cy="60" r="52" fill="url(#woodGrain)"/>
+  
+  <!-- Sapwood ring -->
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#d4b896" stroke-width="3" opacity="0.6"/>
+  
+  <!-- Inner highlight -->
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#e8dcc8" stroke-width="1" opacity="0.2"/>
+  
+  <!-- Center pith -->
+  <circle cx="60" cy="60" r="6" fill="#2d1e16"/>
+  <circle cx="60" cy="60" r="3" fill="#4a3322"/>
+</svg>

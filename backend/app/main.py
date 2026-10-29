@@ -83,9 +83,28 @@ def create_app(settings: Settings | None = None, model_service: ModelService | N
             safe_name = Path(file.filename or "upload").name
             target = settings.upload_debug_dir / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}_{safe_name}"
             target.write_bytes(validated.content)
-        predictions = request.app.state.model_service.predict(validated.image)
+        
+        # Use OOD detection
+        predictions, is_ood, entropy, max_prob = request.app.state.model_service.predict_with_ood_check(validated.image)
         top3 = [Prediction(species=species, confidence=confidence) for species, confidence in predictions]
         top = top3[0]
+        
+        # Out-of-domain: image is not from the 10 wood species
+        if is_ood:
+            return PredictResponse(
+                status="out_of_domain",
+                message=(
+                    "This image does not appear to match any of the 10 wood species in our dataset. "
+                    "The model is trained only on: durian, gerutu, jelutong, keranji, keruing, "
+                    "machang, medang, perupok, sesendok, and sinpoh. Please provide a wood sample "
+                    "from one of these species."
+                ),
+                top_prediction=top, top3=top3,
+                species_info=None,
+                model_version=request.app.state.model_service.model_version,
+                confidence_threshold=request.app.state.model_service.threshold, accepted=False,
+            )
+        
         if top.confidence < request.app.state.model_service.threshold:
             return PredictResponse(
                 status="uncertain",

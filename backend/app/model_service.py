@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,10 @@ class ModelService:
         self.threshold = 0.6
         self.preprocess_name = ""
         self.model_version = "unloaded"
+        # Only use OOD detection for truly out-of-scope images (non-wood)
+        # Conservative thresholds: only trigger when model is very uncertain
+        self.entropy_threshold = float(os.getenv("KENALKAYU_ENTROPY_THRESHOLD", "2.5"))
+        self.max_softmax_threshold = float(os.getenv("KENALKAYU_MAX_SOFTMAX_THRESHOLD", "0.05"))
 
     def load(self) -> None:
         if not self.settings.inference_config_path.exists():
@@ -93,3 +98,44 @@ class ModelService:
             raise RuntimeError("Model returned invalid class probabilities; expected a finite softmax distribution.")
         indices = np.argsort(probabilities)[::-1][:3]
         return [(self.class_names[int(index)], float(probabilities[index])) for index in indices]
+
+    def _compute_entropy(self, probabilities: np.ndarray) -> float:
+        """Compute Shannon entropy of probability distribution."""
+        probs = probabilities[probabilities > 0]
+        return float(-np.sum(probs * np.log(probs)))
+
+    def _is_out_of_domain(self, probabilities: np.ndarray) -> bool:
+        """Detect if input is likely out-of-domain (not from the 10 wood species).
+        Only triggers for truly out-of-scope images (e.g., apples, cats, random objects).
+        Conservative thresholds to avoid false positives on wood images."""
+        max_prob = float(np.max(probabilities))
+        entropy = self._compute_entropy(probabilities)
+        # Only flag as out-of-domain if BOTH conditions met:
+        # - Very low max probability (no class stands out at all)
+        # - Very high entropy (completely flat distribution)
+        return (max_prob < self.max_softmax_threshold) and (entropy > self.entropy_threshold)
+
+    def predict_with_ood_check(self, image: Image.Image) -> tuple[list[tuple[str, float]], bool, float, float]:
+        """Predict with out-of-domain detection. Returns (predictions, is_ood, entropy, max_prob)."""
+        if self.model is None:
+            raise RuntimeError("Model service is not loaded.")
+        probabilities = np.asarray(self.model.predict(self._preprocess(image), verbose=0))[0]
+        if probabilities.shape != (len(self.class_names),):
+            raise RuntimeError(
+                "Model prediction shape does not match inference class_names: "
+                f"prediction={probabilities.shape}, classes={len(self.class_names)}."
+            )
+        if (
+            not np.isfinite(probabilities).all()
+            or np.any(probabilities < 0)
+            or not np.isclose(probabilities.sum(), 1.0, atol=1e-4)
+        ):
+            raise RuntimeError("Model returned invalid class probabilities; expected a finite softmax distribution.")
+        
+        max_prob = float(np.max(probabilities))
+        entropy = self._compute_entropy(probabilities)
+        is_ood = self._is_out_of_domain(probabilities)
+        
+        indices = np.argsort(probabilities)[::-1][:3]
+        predictions = [(self.class_names[int(index)], float(probabilities[index])) for index in indices]
+        return predictions, is_ood, entropy, max_prob
