@@ -106,14 +106,14 @@ class ModelService:
 
     def _is_out_of_domain(self, probabilities: np.ndarray) -> bool:
         """Detect if input is likely out-of-domain (not from the 10 wood species).
-        Only triggers for truly out-of-scope images (e.g., apples, cats, random objects).
-        Conservative thresholds to avoid false positives on wood images."""
+        Triggers for out-of-scope images (e.g., apples, cats, random objects).
+        Uses OR logic: flags if distribution is flat (high entropy) OR no class stands out (low max prob)."""
         max_prob = float(np.max(probabilities))
         entropy = self._compute_entropy(probabilities)
-        # Only flag as out-of-domain if BOTH conditions met:
-        # - Very low max probability (no class stands out at all)
-        # - Very high entropy (completely flat distribution)
-        return (max_prob < self.max_softmax_threshold) and (entropy > self.entropy_threshold)
+        # Flag as out-of-domain if EITHER condition met:
+        # - High entropy (flat distribution, model uncertain)
+        # - Low max probability (no class dominates)
+        return (max_prob < self.max_softmax_threshold) or (entropy > self.entropy_threshold)
 
     def predict_with_ood_check(self, image: Image.Image) -> tuple[list[tuple[str, float]], bool, float, float]:
         """Predict with out-of-domain detection. Returns (predictions, is_ood, entropy, max_prob)."""
