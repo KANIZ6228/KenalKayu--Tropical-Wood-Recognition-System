@@ -7,7 +7,7 @@
 
 [![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=20232a)](frontend/)
 [![Backend](https://img.shields.io/badge/backend-FastAPI-009688?logo=fastapi&logoColor=white)](backend/)
-[![ML](https://img.shields.io/badge/ML-TensorFlow%20%7C%20MobileNetV2-FF6F00?logo=tensorflow&logoColor=white)](ml/)
+[![ML](https://img.shields.io/badge/ML-TensorFlow%20%7C%20EfficientNetB0-FF6F00?logo=tensorflow&logoColor=white)](ml/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements-backend.txt)
 
 KenalKayu combines a responsive React interface, a typed FastAPI service, and a
@@ -61,7 +61,7 @@ explore reference information and approved sources for the predicted species.
 - Image checks for file type, dimensions, file size, blur, and near-uniform images.
 - Configurable confidence threshold; the current inference contract uses `0.60`.
 - **Out-of-domain detection** rejects non-wood images (apples, cats, random objects) using entropy and max-probability thresholds.
-- MobileNetV2 backbone with 224 x 224 input preprocessing.
+- **EfficientNetB0 backbone** with 224 x 224 input preprocessing.
 - Training, evaluation, split generation, audit, threshold selection, and model export scripts under [`ml/`](ml/).
 - Interactive API documentation at `/docs`.
 
@@ -80,7 +80,7 @@ documented in [`models/MODEL_CARD.md`](models/MODEL_CARD.md).
 | --- | --- |
 | Frontend | React 18, Vite, JavaScript, CSS, Vitest, Testing Library, ESLint |
 | Backend | Python 3.10+, FastAPI, Uvicorn, Pydantic, python-multipart |
-| Machine learning | TensorFlow, Keras, MobileNetV2, NumPy, Pillow |
+| Machine learning | TensorFlow, Keras, **EfficientNetB0**, NumPy, Pillow |
 | Data and experiments | pandas, scikit-learn, PyYAML, Matplotlib, Seaborn |
 | Quality and delivery | pytest, Vitest, ESLint, OpenAPI, model card, experiment logs |
 
@@ -305,8 +305,8 @@ in [`.env.example`](.env.example).
 | `KENALKAYU_MIN_IMAGE_HEIGHT` | `64` | Minimum image height |
 | `KENALKAYU_BLUR_THRESHOLD` | `10` | Blur detection threshold |
 | `KENALKAYU_UNIFORM_STD_THRESHOLD` | `3` | Near-uniform image threshold |
-| `KENALKAYU_ENTROPY_THRESHOLD` | `2.5` | OOD detection: entropy threshold (higher = more conservative) |
-| `KENALKAYU_MAX_SOFTMAX_THRESHOLD` | `0.05` | OOD detection: max probability threshold (lower = more conservative) |
+| `KENALKAYU_ENTROPY_THRESHOLD` | `2.3` | OOD detection: entropy threshold (higher = more conservative) |
+| `KENALKAYU_MAX_SOFTMAX_THRESHOLD` | `0.12` | OOD detection: max probability threshold (lower = more conservative) |
 
 The frontend setting is documented in
 [`frontend/.env.example`](frontend/.env.example):

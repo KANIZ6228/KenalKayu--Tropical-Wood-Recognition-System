@@ -1,5 +1,14 @@
 # KenalKayu model card
 
+## Model architecture
+
+**Backbone**: EfficientNetB0 (pre-trained on ImageNet)  
+**Head**: GlobalAveragePooling2D → Dropout(0.5) → Dense(10, softmax)  
+**Input**: 224×224 RGB, EfficientNet preprocessing  
+**Training**: Two-stage transfer learning
+- Stage 1 (frozen backbone): 30 epochs, Adam 1e-3
+- Stage 2 (fine-tuning top 40 layers): 20 epochs, Adam 5e-6
+
 ## Intended use
 
 Research evaluation and prototype inference on images comparable to the collected CAIRO samples.

@@ -27,9 +27,10 @@ class ModelService:
         self.preprocess_name = ""
         self.model_version = "unloaded"
         # OOD detection for images not from the 10 wood species
-        # Very conservative: only trigger for extremely non-wood images
-        self.entropy_threshold = float(os.getenv("KENALKAYU_ENTROPY_THRESHOLD", "2.3"))
-        self.max_softmax_threshold = float(os.getenv("KENALKAYU_MAX_SOFTMAX_THRESHOLD", "0.12"))
+        # Very conservative: only trigger for extremely flat/low-confidence predictions
+        # Note: Current model is overconfident on both real and OOD images
+        self.entropy_threshold = float(os.getenv("KENALKAYU_ENTROPY_THRESHOLD", "2.5"))
+        self.max_softmax_threshold = float(os.getenv("KENALKAYU_MAX_SOFTMAX_THRESHOLD", "0.05"))
 
     def load(self) -> None:
         if not self.settings.inference_config_path.exists():

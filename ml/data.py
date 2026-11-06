@@ -84,6 +84,12 @@ def _preprocess_function(backbone: str):
 
 
 def _augmentation_layer() -> tf.keras.Sequential:
+    """Training augmentation pipeline for EfficientNetB0.
+    
+    Includes: horizontal/vertical flip, rotation (±15°), translation (±10%),
+    brightness/contrast (±15%), zoom (±15%).
+    Applied only to training split; val/test use no augmentation.
+    """
     return tf.keras.Sequential(
         [
             tf.keras.layers.RandomFlip("horizontal"),
