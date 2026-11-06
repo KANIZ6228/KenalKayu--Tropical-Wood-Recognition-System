@@ -87,10 +87,12 @@ def _augmentation_layer() -> tf.keras.Sequential:
     return tf.keras.Sequential(
         [
             tf.keras.layers.RandomFlip("horizontal"),
-            tf.keras.layers.RandomRotation(0.04),
-            tf.keras.layers.RandomBrightness(0.08, value_range=(0, 255)),
-            tf.keras.layers.RandomContrast(0.08),
-            tf.keras.layers.RandomZoom(height_factor=(-0.08, 0.08), width_factor=(-0.08, 0.08)),
+            tf.keras.layers.RandomFlip("vertical"),
+            tf.keras.layers.RandomRotation(0.15),
+            tf.keras.layers.RandomTranslation(0.1, 0.1),
+            tf.keras.layers.RandomBrightness(0.15, value_range=(0, 255)),
+            tf.keras.layers.RandomContrast(0.15),
+            tf.keras.layers.RandomZoom(height_factor=(-0.15, 0.15), width_factor=(-0.15, 0.15)),
         ],
         name="training_augmentation",
     )

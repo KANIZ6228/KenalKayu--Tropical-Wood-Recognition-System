@@ -5,15 +5,15 @@ seed: 42
 
 learning_rates:
   classifier: 0.001
-  fine_tuning: 0.00001
+  fine_tuning: 0.000005
 
 epochs:
-  frozen_backbone: 20
-  fine_tuning: 10
+  frozen_backbone: 30
+  fine_tuning: 20
 
-backbone: MobileNetV2
-dropout: 0.3
-fine_tune_layers: 20
+backbone: EfficientNetB0
+dropout: 0.5
+fine_tune_layers: 40
 
 paths:
   raw_data: data/raw
@@ -34,4 +34,4 @@ class_order:
   - medang
   - perupok
   - sesendok
-  - simpoh
+  - sinpoh
