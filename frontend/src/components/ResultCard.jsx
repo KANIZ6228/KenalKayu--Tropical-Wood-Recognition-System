@@ -23,10 +23,10 @@ export function ResultCard({ result }) {
         </span>
       </div>
       <p className="result-message">{result.message}</p>
-      {result.top_prediction && (
+      {!isOutOfDomain && result.top_prediction && (
         <div className="top-result">
           <div>
-            <span className="muted-label">{isOutOfDomain ? 'Closest match (not recognized)' : 'Top prediction'}</span>
+            <span className="muted-label">Top prediction</span>
             <h3>{result.top_prediction.species}</h3>
           </div>
           <strong>{Math.round(result.top_prediction.confidence * 100)}%</strong>
