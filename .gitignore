@@ -1,0 +1,36 @@
+# Datasets and generated artifacts
+data/raw/
+data/processed/
+!data/**/.gitkeep
+models/*.keras
+models/*.h5
+models/*.npy
+!models/.gitkeep
+reports/
+!reports/.gitkeep
+experiments/
+!experiments/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.omo/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

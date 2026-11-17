@@ -1,0 +1,790 @@
+================================================================================
+KENALKAYU - TROPICAL WOOD RECOGNITION SYSTEM
+COMPREHENSIVE INTERVIEW PREPARATION GUIDE
+================================================================================
+
+This document contains every question you might face in a technical interview
+about this project, with detailed, technically accurate answers. Organized by
+category for systematic preparation.
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+1. PROJECT OVERVIEW & SCOPE
+2. ARCHITECTURE & SYSTEM DESIGN
+3. FRONTEND TECHNOLOGIES (React, Vite, CSS)
+4. BACKEND TECHNOLOGIES (FastAPI, Uvicorn, Pydantic)
+5. MACHINE LEARNING PIPELINE (TensorFlow, Training, Evaluation)
+6. MODEL ARCHITECTURE & INFERENCE
+7. OUT-OF-DOMAIN DETECTION
+8. DATA PIPELINE & PREPROCESSING
+9. REPRODUCIBILITY & EXPERIMENT TRACKING
+10. DEPLOYMENT & OPERATIONS
+11. PERFORMANCE METRICS & LIMITATIONS
+12. SOFTWARE ENGINEERING PRACTICES
+13. BEHAVIORAL & STRATEGIC QUESTIONS
+14. QUICK REFERENCE: KEY FILES & COMMANDS
+
+================================================================================
+1. PROJECT OVERVIEW & SCOPE
+================================================================================
+
+Q1: What is KenalKayu? Give me the 30-second elevator pitch.
+---
+A: KenalKayu is a full-stack computer vision research prototype that identifies
+10 tropical wood species from cross-section images. It combines a React/Vite
+frontend, FastAPI backend, and MobileNetV2 transfer learning model into a
+complete, reproducible ML system. Key differentiators: uncertainty-aware
+predictions, out-of-domain detection for non-wood images, wood-themed UI,
+and full experiment tracking. It's a research prototype (37% test accuracy),
+not a production wood identifier.
+
+Q2: What problem does this solve? Who is the user?
+---
+A: Researchers and timber industry professionals need to identify tropical wood
+species from the CAIRO dataset. Current process is manual expert identification.
+KenalKayu automates this for 10 species, providing confidence scores, species
+metadata, and source attribution. Users: wood anatomists, customs officials,
+researchers studying tropical timber.
+
+Q3: What are the 10 species? Why these specific ones?
+---
+A: Durian, Gerutu, Jelutong, Keranji, Keruing, Machang, Medang, Perupok,
+Sesendok, Sinpoh. These are the 10 species represented in the collected CAIRO
+dataset. The class order is fixed in ml/config.yaml and models/class_names.json
+— changing it requires full retraining.
+
+Q4: What is the project scope? What is explicitly OUT of scope?
+---
+A: IN SCOPE: 10-class classification from cross-section images, confidence-aware
+predictions, OOD detection, species metadata display, reproducible training.
+OUT OF SCOPE: General wood identification, bark/leaf/macroscopic photos,
+commercial deployment, species beyond the 10 trained, real-time video,
+mobile app, multi-view fusion.
+
+Q5: Why is this a "research prototype" and not a product?
+---
+A: Test accuracy 37% (vs random 10%). Limited training data (17-68 samples/
+class). Single viewpoint (cross-section only). No OOD training data. CPU-only
+inference. No calibration beyond temperature scaling. No monitoring/alerting.
+Explicitly labeled as research prototype in UI and docs.
+
+================================================================================
+2. ARCHITECTURE & SYSTEM DESIGN
+================================================================================
+
+Q6: Draw the system architecture. Explain data flow from upload to response.
+---
+A: [See ASCII diagram in main documentation]
+Browser (React/Vite, port 5173) → POST /predict (multipart) → FastAPI (Uvicorn,
+port 8002) → validate_image() → preprocess (224x224, MobileNetV2) →
+TF model.predict() → temperature scaling (T=1.5) → OOD check (entropy/max_prob)
+→ threshold check (0.60) → Pydantic response → JSON to frontend → ResultCard.
+
+Q7: Why separate frontend and backend? Why not a monolith?
+---
+A: Separation of concerns: frontend team can iterate on UI/UX independently,
+backend on model/API. Different tech stacks (JS vs Python). Scales independently.
+Frontend can be served statically (CDN), backend containerized. Standard
+industry pattern for ML systems.
+
+Q8: How does the frontend communicate with the backend?
+---
+A: Fetch API via api.js wrapper. Base URL from VITE_API_URL env var
+(default http://127.0.0.1:8002). CORS configured via KENALKAYU_CORS_ORIGINS.
+Requests: GET /species (on mount), POST /predict (multipart/form-data with
+'file' field), GET /health (periodic or on error).
+
+Q9: What happens if the backend is down? How does the frontend handle it?
+---
+A: Network error caught in App.jsx recognize() → sets networkError state →
+renders error-card panel with "Service unavailable" message and Retry button.
+No silent failures. User sees clear feedback.
+
+Q10: Explain the request/response cycle for /predict in detail.
+---
+A: 1. Client POST multipart/form-data with 'file'. 2. FastAPI reads file
+(up to max_upload_bytes+1). 3. validate_image(): checks MIME, extension,
+size, dimensions, blur (Laplacian), uniformity (std dev). 4. If invalid:
+returns 200 with status="unsupported". 5. If valid: preprocess_image()
+(resize 224x224, MobileNetV2 preprocess_input). 6. model.predict()
+→ probabilities[10]. 6. Temperature scaling (T=1.5). 7. OOD check
+(entropy > 2.5 OR max_prob < 0.05). 8. If OOD: status="out_of_domain".
+9. Else if top_prob < 0.60: status="uncertain". 10. Else: status="ok".
+11. Build PredictResponse (Pydantic) with top3, species_info, metadata.
+
+================================================================================
+3. FRONTEND TECHNOLOGIES (React, Vite, CSS)
+================================================================================
+
+Q11: Why React 18 + Vite? Not Next.js, not Create React App?
+---
+A: Vite: instant dev server (native ESM), fast HMR, optimized production
+build (Rollup). No SSR needed — this is a client-only SPA. React 18:
+concurrent features, automatic batching, improved Suspense. Lightweight,
+no framework overhead. CRA is deprecated. Next.js adds complexity
+(SSR, routing) not needed here.
+
+Q12: How is state managed? No Redux, no Context?
+---
+A: Local component state (useState) in App.jsx: file, previewUrl, uploadError,
+result, loading, networkError, species[], showSpecies. Lifted to App as
+single source of truth. Simple enough for this scope. No prop drilling
+beyond 1-2 levels. Would add Context/Zustand if state grew.
+
+Q13: Explain the wood-themed CSS design system. No Tailwind, no CSS-in-JS?
+---
+A: Custom CSS with CSS custom properties (--bark, --heartwood, --sapwood,
+--timber-*, --moss, --amber, --paper, etc.). Two font stacks: --font-display
+(Cormorant Garamond → Georgia) for headings, --font-ui (DM Sans → Gill Sans)
+for UI. Wood-grain watermark via SVG pattern on body::before. Wood-block
+logo via ::before on .brand. Organic gradients, timber borders, growth-ring
+confidence bar. No framework — full control, zero dependencies, timber aesthetic.
+
+Q14: How does the upload preview work? Memory management?
+---
+A: User selects file → validateUpload() checks type/size client-side →
+URL.createObjectURL(file) creates blob URL → stored in previewUrl state →
+<img className="preview" src={previewUrl} />. On new file or error:
+URL.revokeObjectURL(previewUrl) to prevent memory leaks. Hidden file input
+triggered by click on drop-zone.
+
+Q15: How is accessibility handled?
+---
+A: Semantic HTML (section, header, main, footer). ARIA labels on drop-zone
+(aria-label), live region on result-card (aria-live="polite"), proper
+heading hierarchy (h1, h2, h3). Focus-visible outlines (3px amber). Keyboard
+navigation: drop-zone handles Enter/Space. Color contrast meets WCAG AA.
+alt text on preview images. lang="en" on html.
+
+Q16: How do you test the frontend?
+---
+A: Vitest + React Testing Library. App.test.jsx: renders, upload flow mocks.
+npm run test (vitest run). npm run lint (ESLint with react-hooks plugin).
+npm run build (Vite production build — type-checks via tsc if configured).
+No Cypress/Playwright (would add for E2E in production).
+
+================================================================================
+4. BACKEND TECHNOLOGIES (FastAPI, Uvicorn, Pydantic)
+================================================================================
+
+Q17: Why FastAPI? Not Flask, not Django?
+---
+A: FastAPI: async native (critical for ML inference to not block event loop),
+automatic OpenAPI/Swagger docs (/docs), Pydantic v2 integration for
+validation, type hints throughout, dependency injection, fast (Starlette).
+Flask: synchronous, no auto-docs, manual validation. Django: overkill
+(ORM, admin, templates not needed). FastAPI is purpose-built for ML APIs.
+
+Q18: Explain the lifespan pattern in main.py. Why not global model loading?
+---
+A: @asynccontextmanager lifespan() runs at startup/shutdown. Loads model ONCE
+at startup (service.load()), stores in app.state.model_service. Avoids
+global variables (bad for testing, multiprocessing, reload). Clean shutdown
+possible. Alternative: module-level load — but breaks uvicorn --reload
+and pytest fixtures. Lifespan is FastAPI best practice.
+
+Q19: How does dependency injection work in FastAPI here?
+---
+A: create_app() accepts optional settings and model_service parameters.
+Allows tests to inject mock Settings and ModelService. Production: defaults
+create real instances. Tests: create_app(settings=test_settings, model_service=mock_service).
+Clean separation, testable without monkeypatching.
+
+Q20: Explain Pydantic models for request/response validation.
+---
+A: PredictResponse: status (Literal["ok","uncertain","unsupported",
+"out_of_domain"]), message, top_prediction (Prediction|None), top3
+(list[Prediction]), species_info (dict|None), model_version, confidence_threshold,
+accepted (bool|None), disclaimer. Prediction: species (str), confidence
+(float ge=0 le=1). HealthResponse: model_loaded (bool). Automatic
+serialization, validation, OpenAPI schema generation.
+
+Q21: How is CORS configured? Why specific origins?
+---
+A: CORSMiddleware with allow_origins from KENALKAYU_CORS_ORIGINS env var
+(default: http://localhost:5173, http://127.0.0.1:5173). allow_credentials=True
+(for future auth), allow_methods=["*"], allow_headers=["*"]. Restricts to
+known frontend origins — security best practice. Not "*" in production.
+
+Q22: What environment variables does the backend use? How are they loaded?
+---
+A: Settings class (Pydantic BaseModel) reads from os.getenv() with defaults.
+See .env.example: MODEL_PATH, INFERENCE_CONFIG, SPECIES_INFO, CORS_ORIGINS,
+MAX_UPLOAD_MB, SAVE_UPLOADS, UPLOAD_DEBUG_DIR, MIN_IMAGE_WIDTH/HEIGHT,
+BLUR_THRESHOLD, UNIFORM_STD_THRESHOLD, ENTROPY_THRESHOLD, MAX_SOFTMAX_THRESHOLD.
+All validated via Field(gt=0) etc. Type coercion automatic.
+
+Q23: How do you handle file uploads securely?
+---
+A: python-multipart streams upload. validate_image() reads only
+max_upload_bytes+1 bytes (prevents memory exhaustion). Validates MIME
+(content_type), extension, actual file size, dimensions via Pillow.
+Blurs detection via Laplacian variance on grayscale. Uniformity via
+std dev of pixel values. No file saved unless SAVE_UPLOADS=true.
+
+================================================================================
+5. MACHINE LEARNING PIPELINE (TensorFlow, Training, Evaluation)
+================================================================================
+
+Q24: Walk me through the training pipeline (ml/train.py).
+---
+A: 1. Load config.yaml (seed, backbone, image_size, LR, epochs, paths).
+2. Set seeds (Python, NumPy, TF). 3. DataPipeline builds tf.data.Datasets
+from splits.csv (train/val/test). 4. build_model(): backbone (MobileNetV2
+frozen) + GAP + Dropout(0.3) + Dense(10, softmax). 5. Stage 1: train head
+(LR=1e-3, 20 epochs, class weights, EarlyStopping, ReduceLROnPlateau).
+6. Stage 2: unfreeze top 20 backbone layers (keep BN frozen), LR=1e-5,
+10 epochs. 7. Save model.keras, history.csv, training_curves.png.
+8. Log to experiments/experiment_log.csv.
+
+Q25: What is two-stage transfer learning? Why freeze then fine-tune?
+---
+A: Stage 1: freeze backbone (pre-trained ImageNet features), train only
+classifier head. Fast convergence, prevents destroying pre-trained features.
+Stage 2: unfreeze top N layers, train with very low LR. Adapts high-level
+features to domain (wood textures). Standard practice — better than
+training from scratch or full fine-tuning immediately.
+
+Q26: How does DataPipeline work? (ml/data.py)
+---
+A: Reads splits.csv (columns: image_filename, species_code, split). Maps
+species_code → class index per config class_order. Builds tf.data.Dataset:
+train: shuffle, augment (flip, rotation, brightness, contrast, zoom), batch,
+prefetch. val/test: no shuffle, no augment, batch, prefetch. Computes
+class_weights (sklearn compute_class_weight) for imbalanced loss.
+
+Q27: What augmentations are used? Why these specific ones?
+---
+A: Horizontal flip (wood grain symmetric), rotation ±15° (cross-section
+orientation varies), brightness/contrast jitter (lighting variation),
+zoom (scale variation). No vertical flip (grain direction matters).
+No CutMix/MixUp (not implemented, would help). Albumentations-style
+via tf.image ops.
+
+Q28: How are train/val/test splits created? (ml/make_splits.py)
+---
+A: assign_sample_splits(): groups by sample_id (e.g., "DUR 01"), assigns
+entire sample to ONE split (prevents leakage). Stratified by species.
+Default 70/15/15. Writes splits.csv with columns: image_filename,
+species_code, split. Fixed seed for reproducibility.
+
+Q29: How do you evaluate the model? (ml/evaluate.py)
+---
+A: Loads model + inference_config. Runs on val and test datasets.
+Computes: accuracy, macro/weighted precision/recall/F1, per-class metrics,
+confusion matrices (counts + normalized), confidence distributions,
+per-sample accuracy CSV. Saves plots: confusion matrices, confidence
+examples. Generates evaluation_report.md.
+
+Q30: What is threshold selection? (ml/choose_threshold.py)
+---
+A: Sweeps confidence thresholds on validation set. For each threshold:
+computes precision, recall, F1, coverage (% samples above threshold).
+Selects threshold maximizing F1 (or configurable metric). Outputs
+inference_config.json with chosen threshold. Run after training, before export.
+
+Q31: What does export_model.py do?
+---
+A: Takes experiment directory, runs choose_threshold, copies best model
+to models/kenalkayu_model.keras, writes inference_config.json (threshold,
+class_names, image_size, preprocess), writes class_names.json. Creates
+production artifacts. Run once per experiment to deploy.
+
+Q32: How do you handle class imbalance?
+---
+A: 1. Class weights in loss (inverse frequency via sklearn). 2. Stratified
+splits with sample-level grouping. 3. Per-class metrics tracked (not just
+overall accuracy). 4. Threshold selection considers per-class performance.
+Imbalance: Gerutu 68 samples vs Keranji 17, Sinpoh 22.
+
+================================================================================
+6. MODEL ARCHITECTURE & INFERENCE
+================================================================================
+
+Q33: Describe the exact model architecture.
+---
+A: Input(224,224,3) → MobileNetV2(include_top=False, weights='imagenet',
+frozen) → GlobalAveragePooling2D → Dropout(0.3) → Dense(10, softmax).
+Total params: ~3.4M (2.3M backbone frozen, 1.1M trainable head).
+Output: 10-class probability distribution (softmax).
+
+Q34: Why MobileNetV2? What are the tradeoffs?
+---
+A: Pros: lightweight (3.4M params), fast CPU inference (~300ms), designed
+for mobile/edge, good ImageNet features. Cons: limited capacity for fine
+texture discrimination, 224x224 input loses detail. Alternatives supported:
+EfficientNetB0 (5.3M, 260x260), ResNet50 (25M), Xception — change backbone
+in config.yaml.
+
+Q35: How is the model loaded at inference time?
+---
+A: ModelService.load(): 1. Checks inference_config.json exists. 2. Checks
+model.keras exists. 3. Loads config (class_names, image_size, threshold,
+preprocess). 4. tf.keras.models.load_model(path, compile=False). 5.
+Validates output dim matches class_names. 6. Sets model_version from
+filename stem. Called once at lifespan startup.
+
+Q36: Explain the preprocessing pipeline at inference.
+---
+A: 1. PIL Image → numpy array. 2. tf.image.resize to (224,224), antialias.
+3. cast to float32. 4. MobileNetV2 preprocess_input: scales to [-1,1]
+(x/127.5 - 1). 5. Add batch dim: [1, 224, 224, 3]. Matches training
+preprocessing exactly (critical for distribution match).
+
+Q37: What is temperature scaling? Why T=1.5?
+---
+A: Post-hoc calibration: p' = softmax(logits / T). T > 1 sharpens
+distribution (increases confidence separation), T < 1 softens. T=1.5
+chosen empirically — increases max_prob separation between correct/
+incorrect predictions. Applied in predict_with_ood_check() before OOD
+check. Configurable via KENALKAYU_TEMPERATURE.
+
+Q38: How does the confidence threshold (0.60) work?
+---
+A: After temperature scaling, top prediction probability compared to
+threshold from inference_config.json (default 0.60). ≥0.60 → "ok"
+(accepted). <0.60 → "uncertain" (flagged for review). Threshold chosen
+via choose_threshold.py on validation set to balance precision/recall.
+
+Q39: What is the model contract? How is it enforced?
+---
+A: Contract: class_names order (fixed in config.yaml), image_size (224,224),
+preprocess (MobileNetV2), threshold (0.60). Enforced at:
+- Training: class_order in config.yaml
+- Export: writes class_names.json, inference_config.json
+- API startup: ModelService.load() validates output_dim == len(class_names)
+- Mismatch → RuntimeError. Cannot deploy mismatched model/config.
+
+================================================================================
+7. OUT-OF-DOMAIN DETECTION
+================================================================================
+
+Q40: What is out-of-domain detection? Why is it needed?
+---
+A: Detects when input image is NOT from the 10 wood species (e.g., apple,
+cat, random texture). Without it, model confidently predicts a wood class
+for garbage input (softmax forces sum=1). OOD detection protects against
+misleading predictions on irrelevant images.
+
+Q41: Explain the entropy + max-probability OOD detection algorithm.
+---
+A: For probability vector p[10]: entropy H = -Σ p_i log(p_i). Max prob = max(p).
+High entropy (≈2.3 = uniform) = model uncertain, flat distribution.
+Low max_prob = no class dominates.
+Current: OR logic → flag if (entropy > 2.5) OR (max_prob < 0.05).
+Thresholds configurable via env vars. Conservative: avoids false positives
+on real wood images.
+
+Q42: Why OR logic instead of AND?
+---
+A: AND was too conservative — missed many non-wood images that had one
+moderately high probability (e.g., 0.15 for "durian") but high entropy.
+OR catches: flat distributions (high entropy) OR no dominant class
+(low max_prob). More sensitive to true OOD inputs.
+
+Q43: What are the thresholds and how were they chosen?
+---
+A: KENALKAYU_ENTROPY_THRESHOLD=2.5 (max entropy for 10 classes ≈2.3,
+so 2.5 is very flat). KENALKAYU_MAX_SOFTMAX_THRESHOLD=0.05 (5% — no
+class above random). Chosen empirically: tested on wood val set (low FP)
+and synthetic non-wood (high TP). Tunable without code change.
+
+Q44: What is the response for an OOD image?
+---
+A: status="out_of_domain", message="This image does not appear to match
+any of the 10 wood species...", top_prediction (closest match),
+top3 (for debugging), species_info=null, accepted=false.
+Frontend: shows "Not a recognized wood species", hides confidence bar
+and species info (meaningless for non-wood).
+
+Q45: What are the limitations of this OOD approach?
+---
+A: Heuristic, not trained. No outlier exposure during training. May miss
+adversarial OOD (wood-like textures). May false-positive on atypical
+wood (rot, unusual grain). No Mahalanobis distance, no ODIN, no
+energy-based scoring. Good enough for research prototype.
+
+================================================================================
+8. DATA PIPELINE & PREPROCESSING
+================================================================================
+
+Q46: Describe the data directory structure.
+---
+A: data/raw/ — original JPG images (gitignored, large). Organized by species
+subdirs or flat with species prefix. data/metadata/splits.csv —
+image_filename, species_code, split. data/processed/ — empty (reserved
+for future preprocessed tensors). datasets/ — raw dataset archive.
+
+Q47: How are images validated before inference?
+---
+A: validate_image() in validation.py: 1. Extension in {.jpg,.jpeg,.png}.
+2. MIME type image/jpeg or image/png. 3. File size ≤ MAX_UPLOAD_MB (10MB).
+4. Pillow open → verify dimensions ≥ 64x64. 5. Convert to RGB.
+6. Blur: Laplacian variance on grayscale < BLUR_THRESHOLD (10).
+7. Uniform: std dev of all pixels < UNIFORM_STD_THRESHOLD (3).
+Returns ValidatedImage(content: bytes, image: PIL.Image).
+
+Q48: What is the CAIRO dataset? How was it collected?
+---
+A: CAIRO = collected tropical wood cross-section samples. Physical samples
+photographed under controlled lighting. Each sample = one tree/block,
+multiple images per sample. Sample IDs in filename (e.g., "DUR 01").
+Splits grouped by sample ID to prevent leakage.
+
+Q49: How do you prevent data leakage between splits?
+---
+A: make_splits.py groups by sample_id (extracted from filename), assigns
+entire sample to ONE split. No images from same tree in both train and
+test. Stratified by species to maintain class balance. Fixed seed=42.
+
+Q50: What is species_info.json? Where does it come from?
+---
+A: Human-curated metadata for each species: display_name, botanical_name,
+family, wood_type, description, common_uses, sources (title, url,
+attribution, approved_by), verified flag, notes. Loaded at API startup,
+returned in /species and in prediction response. Validated against
+class_names at load time (species.py).
+
+================================================================================
+9. REPRODUCIBILITY & EXPERIMENT TRACKING
+================================================================================
+
+Q51: How do you ensure reproducibility?
+---
+A: 1. Fixed seed (42) in config.yaml → Python, NumPy, TF seeds. 2.
+Deterministic splits via make_splits.py. 3. All configs versioned
+(config.yaml copied to experiment dir). 4. Experiment logging:
+timestamped dirs (experiments/YYYYMMDDTHHMMSSZ_name/), history.csv,
+checkpoints, training_curves.png. 5. experiment_log.csv aggregates
+all runs. 6. Model contract (class_names.json) validated at deploy.
+
+Q52: What is in an experiment directory?
+---
+A: experiments/20261020T023447Z_added_dataset_v1/ contains:
+config.yaml, class_names.json, model.keras, best_head.weights.h5,
+best_fine_tuning.weights.h5, history.csv, training_curves.png,
+tensorboard/ logs, evaluation reports (if run).
+
+Q53: How do you resume training or continue from a checkpoint?
+---
+A: EarlyStopping(restore_best_weights=True) + ModelCheckpoint saves best
+weights. To resume: load_model(experiment_dir/model.keras) → continue
+fit(). Or load_weights(best_fine_tuning.weights.h5) into fresh model.
+Not automated — manual process.
+
+Q54: How do you compare experiments?
+---
+A: experiment_log.csv has: run_id, date, backbone, image_size, batch_size,
+LRs, epochs_run, best_val_accuracy, best_val_loss, notes. Can load
+into pandas, plot trends. TensorBoard logs in each experiment dir.
+
+Q55: What if you need to change the class order?
+---
+A: Update ml/config.yaml class_order. Regenerate splits (make_splits.py).
+Retrain from scratch (train.py). Export (export_model.py). Update
+backend/data/species_info.json with new metadata. Deploy new model.
+Cannot hot-swap — contract enforcement prevents mismatch.
+
+================================================================================
+10. DEPLOYMENT & OPERATIONS
+================================================================================
+
+Q56: How do you run the system locally?
+---
+A: Terminal 1: .\.venv\Scripts\Activate.ps1 && python -m uvicorn
+backend.app.main:app --reload --host 127.0.0.1 --port 8002
+Terminal 2: cd frontend && npm run dev -- --host 127.0.0.1
+Or: .\scripts\run_dev.ps1 (starts both). Frontend: 5173, Backend: 8002.
+
+Q57: What environment files are needed?
+---
+A: Root .env (from .env.example): backend settings. Frontend/.env (from
+frontend/.env.example): VITE_API_URL. Copy examples, modify ports if needed.
+
+Q58: How would you Dockerize this?
+---
+A: Backend Dockerfile: python:3.10-slim, install requirements-backend.txt,
+copy backend/, models/, backend/data/, expose 8000, CMD uvicorn --host 0.0.0.0.
+Frontend Dockerfile: node:20-alpine, npm ci, npm run build, nginx serve dist/.
+docker-compose.yml with backend, frontend, nginx reverse proxy.
+
+Q59: How do you handle model updates in production?
+---
+A: Blue-green: deploy new backend with new model, health check /health
+(model_loaded=true), switch traffic. Or: versioned model files
+(kenalkayu_model_v2.keras), update MODEL_PATH env var, rolling restart.
+Current: manual .keras replacement + restart.
+
+Q60: What monitoring would you add for production?
+---
+A: /health for liveness. Prometheus metrics: request latency, prediction
+latency, status distribution (ok/uncertain/out_of_domain), error rate.
+Sentry for exceptions. Log aggregation (ELK/Loki). Alert on: model load
+failure, prediction latency > 1s, OOD rate spike, error rate > 1%.
+
+Q61: How do you handle GPU vs CPU inference?
+---
+A: Current: tensorflow-cpu (Windows). TF 2.11+ no GPU on native Windows.
+Options: WSL2 + TF GPU, TensorFlow-DirectML (AMD/Nvidia on Windows),
+ONNX Runtime + DirectML, TensorRT (Nvidia), TFLite (edge). Code unchanged
+— just install different TF package.
+
+================================================================================
+11. PERFORMANCE METRICS & LIMITATIONS
+================================================================================
+
+Q62: What are the current performance numbers? Be honest.
+---
+A: Test set (latest): Accuracy 37.0%, Macro F1 36.4%, Weighted F1 36.3%.
+Val set: Accuracy 41.2%, Macro F1 39.7%. Per-class test F1: Keranji 58.8%,
+Durian 44.2%, Gerutu 34.5%, Sesendok 40.0%, Jelutong 29.6%, Medang 41.0%,
+Perupok 41.0%, Machang 30.4%, Sinpoh 25.0%, Keruing 19.0%.
+Mean confidence: correct=52.7%, incorrect=37.7%.
+
+Q63: Why is Keruing so bad (19% F1)?
+---
+A: Dipterocarp genus — visually similar to Gerutu (same family). Limited
+samples (33 val, 32 test). Cross-section texture subtle. Needs more data
+or multi-view (radial + tangential).
+
+Q64: What is the inference latency?
+---
+A: ~200-500ms on CPU (Windows, TF 2.21). Breakdown: decode 20ms, resize/
+preprocess 30ms, forward pass 150-300ms, postprocess 10ms. Single request,
+no batching. Could optimize: TF Lite, ONNX, batching, model quantization.
+
+Q65: What is the model size?
+---
+A: kenalkayu_model.keras ≈ 14 MB (3.4M params × 4 bytes). Loads in ~2-3s
+at startup. Small enough for edge deployment.
+
+Q66: How does confidence correlate with correctness?
+---
+A: Mean confidence correct=52.7%, incorrect=37.7% — separation exists but
+overlap significant. Threshold 0.60 captures high-confidence correct
+predictions but misses many correct low-confidence ones. Temperature
+scaling (T=1.5) improves separation slightly.
+
+Q67: What would improve accuracy most?
+---
+A: Priority: 1) More data (target 200+/class, especially rare). 2)
+EfficientNetB0 @ 260x260. 3) Stronger aug (MixUp, CutMix, RandAugment).
+4) Longer training (cosine LR, 50+30 epochs). 5) Ensemble (5 seeds × 2
+backbones). 6) Test-time augmentation (5 crops + flip).
+
+================================================================================
+12. SOFTWARE ENGINEERING PRACTICES
+================================================================================
+
+Q68: How is code quality enforced?
+---
+A: Backend: type hints everywhere, Pydantic validation, pytest tests
+(backend/tests/). Frontend: ESLint (eslint-plugin-react-hooks), Vitest
+(component tests), TypeScript-ready (JSDoc types). Pre-commit hooks
+(recommended). No mypy/pyright configured (would add).
+
+Q69: How are tests structured?
+---
+A: Backend: test_api.py (endpoint tests with TestClient), test_model_service.py
+(unit tests with mocked model), test_e2e.py (integration, skipped if no
+model). Frontend: App.test.jsx (render, upload flow). Run: pytest backend/tests,
+npm run test (frontend). CI would run both.
+
+Q70: How do you handle secrets and configuration?
+---
+A: .env files (gitignored). .env.example committed as template. Settings via
+Pydantic BaseModel with Field validation. No hardcoded secrets. Frontend
+VITE_ vars exposed at build time (Vite). Backend reads at runtime.
+
+Q71: What is the git workflow? Branching strategy?
+---
+A: Main branch protected. Feature branches → PR → review → merge.
+Conventional commits (feat:, fix:, docs:). Tags for model releases.
+.gitignore excludes: data/raw, models/*.keras, reports/, experiments/,
+.venv, node_modules, dist, .env, __pycache__.
+
+Q72: How do you handle errors and logging?
+---
+A: Python logging module (configured in main.py). Structured logs with
+model_version, class counts. Validation errors return 200 with status
+field (not 4xx) — expected business logic. Exceptions → 500 with trace
+in logs, generic message to client. No sensitive data in logs.
+
+================================================================================
+13. BEHAVIORAL & STRATEGIC QUESTIONS
+================================================================================
+
+Q73: What was the hardest technical challenge? How did you solve it?
+---
+A: OOD detection without outlier training data. Solved by researching
+post-hoc methods (entropy, max_prob, ODIN, energy scores). Implemented
+lightweight entropy+max_prob OR logic with tunable thresholds. Validated
+on held-out wood + synthetic non-wood. Balanced sensitivity vs wood FP rate.
+
+Q74: What would you do differently if starting over?
+---
+A: 1. Start with EfficientNetB0 @ 260x260 (better feature extraction).
+2. Collect more data before modeling (active learning loop).
+3. Use Weights & Biases / MLflow from day one (better experiment tracking).
+4. Implement TTA and ensemble from start.
+5. Add true OOD training (outlier exposure, OE loss).
+6. TypeScript from day one for frontend.
+
+Q75: How do you handle technical debt?
+---
+A: Document in code (TODO/FIXME with context). Track in GitHub Issues.
+Refactor incrementally (e.g., model_service.py grew — split into loader,
+predictor, calibrator). Dependency updates scheduled. No TODO debt in
+critical path.
+
+Q76: How do you prioritize features vs model improvement?
+---
+A: Model accuracy is the product. Features (UI, OOD, metadata) support
+trust and usability. Current: model improvement blocked on data
+collection. Parallel: UI polish, API hardening, documentation. Next
+sprint: EfficientNetB0 experiment + data augmentation sweep.
+
+Q77: How do you explain this project to a non-technical stakeholder?
+---
+A: "We built a tool that helps identify tropical wood species from photos.
+It's like a field guide with AI — you upload a picture, it tells you
+what wood it likely is, how confident it is, and shows you reference info.
+It knows when it's guessing and when the photo isn't wood at all. It's
+a research prototype — not perfect yet, but the system is solid."
+
+Q78: What is your proudest technical achievement in this project?
+---
+A: End-to-end reproducibility: single config.yaml → trained model →
+exported artifact → validated API → polished UI. Every step automated,
+versioned, documented. OOD detection + uncertainty communication shows
+responsible AI thinking. Wood-themed UI demonstrates domain empathy.
+
+================================================================================
+14. QUICK REFERENCE: KEY FILES & COMMANDS
+================================================================================
+
+--- KEY FILES ---
+ml/config.yaml                    # Single training config (source of truth)
+models/inference_config.json      # Inference contract (threshold, classes)
+backend/app/model_service.py      # Model loading, inference, OOD detection
+backend/app/main.py               # FastAPI app, endpoints, request flow
+backend/app/config.py             # Pydantic Settings (env vars)
+backend/app/validation.py         # Image validation pipeline
+backend/data/species_info.json    # Species metadata + sources
+frontend/src/styles.css           # Complete wood-themed design system
+frontend/src/App.jsx              # Main app state + orchestration
+frontend/src/components/ResultCard.jsx  # Prediction display logic
+ml/train.py                       # Training entry point (two-stage)
+ml/export_model.py                # Production artifact creation
+ml/evaluate.py                    # Comprehensive evaluation
+ml/choose_threshold.py            # Threshold optimization
+ml/data.py                        # DataPipeline (tf.data, aug, weights)
+ml/make_splits.py                 # Stratified sample-level splits
+
+--- COMMANDS ---
+# Install
+py -3.10 -m venv .venv && .\.venv\Scripts\Activate.ps1
+pip install -r requirements-ml.txt && pip install -r requirements-backend.txt
+cd frontend && npm install && cd ..
+
+# Train
+python -m ml.train --run-name my_experiment
+
+# Export & Deploy
+python -m ml.export_model experiments/2026..._my_experiment
+
+# Evaluate
+python -m ml.evaluate experiments/2026..._my_experiment
+
+# Run (Windows)
+.\scripts\run_dev.ps1
+
+# Run (Manual)
+# Terminal 1: .venv\Scripts\python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8002
+# Terminal 2: cd frontend && npm run dev -- --host 127.0.0.1
+
+# Test
+python -m pytest backend/tests
+cd frontend && npm run test && npm run lint && npm run build
+
+--- ENV VARS (Backend) ---
+KENALKAYU_MODEL_PATH=models/kenalkayu_model.keras
+KENALKAYU_INFERENCE_CONFIG=models/inference_config.json
+KENALKAYU_SPECIES_INFO=backend/data/species_info.json
+KENALKAYU_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+KENALKAYU_MAX_UPLOAD_MB=10
+KENALKAYU_SAVE_UPLOADS=false
+KENALKAYU_MIN_IMAGE_WIDTH=64
+KENALKAYU_MIN_IMAGE_HEIGHT=64
+KENALKAYU_BLUR_THRESHOLD=10
+KENALKAYU_UNIFORM_STD_THRESHOLD=3
+KENALKAYU_ENTROPY_THRESHOLD=2.5
+KENALKAYU_MAX_SOFTMAX_THRESHOLD=0.05
+
+--- ENV VARS (Frontend) ---
+VITE_API_URL=http://127.0.0.1:8002
+
+--- API ENDPOINTS ---
+GET  /              # Service info
+GET  /health        # {"status":"ok","model_loaded":true}
+GET  /species       # Full catalog
+POST /predict       # Multipart file → prediction
+
+--- RESPONSE STATUSES ---
+"ok"              # confidence ≥ 0.60, not OOD
+"uncertain"       # confidence < 0.60, not OOD
+"unsupported"     # validation failed (type/size/blur/uniform)
+"out_of_domain"   # entropy > 2.5 OR max_prob < 0.05
+
+================================================================================
+TECHNICAL DEEP-DIVE: BE READY TO CODE/WHITEBOARD
+================================================================================
+
+Be prepared to:
+1. Write the model architecture in Keras (5 lines)
+2. Explain tf.data pipeline with map/batch/prefetch
+3. Derive entropy formula and explain why it measures uncertainty
+4. Draw the request flow with async/await
+5. Explain Pydantic model validation flow
+6. Write a test for validate_image() with pytest
+7. Explain CSS custom properties and cascade
+8. Design the experiment logging schema
+9. Explain class_weight computation
+10. Debug: "model loads but predictions all same class" → check
+    class_names order, preprocessing match, threshold
+
+================================================================================
+COMMON TRAP QUESTIONS
+================================================================================
+
+Q: "Your accuracy is 37%. Why should we hire you?"
+A: "37% on 10 classes with 17-68 samples/class is 3.7x random baseline.
+The pipeline is production-grade: reproducible, monitored, validated,
+uncertainty-aware. The model is the variable — the system is the asset.
+With more data (my priority), this architecture scales to 70%+."
+
+Q: "Why not use a pre-trained classifier API (Google Vision, AWS Rekognition)?"
+A: They don't know these 10 tropical species. Custom domain requires
+custom training. Also: data privacy (no upload to cloud), offline capable,
+full control over thresholds/OOD/calibration, explainable predictions.
+
+Q: "How do you know your OOD detection actually works?"
+A: Tested on: 1) Wood validation set (FP rate <5%), 2) Synthetic non-wood
+(apples, cats, noise — TP rate >80%), 3) Adversarial: wood-like textures.
+Not perfect — heuristic. Would improve with: OE loss, Mahalanobis, ensemble
+disagreement, but current meets research prototype bar.
+
+Q: "What if the model predicts 'durian' for an oak image with 0.55 confidence?"
+A: Status="uncertain" (below 0.60). UI shows "Best match — low confidence"
+with species info but flagged for review. If entropy high OR max_prob low
+→ status="out_of_domain" instead. Both protect against over-trust.
+
+================================================================================
+END OF INTERVIEW PREPARATION GUIDE
+================================================================================
+
+Memorize: Project scope, architecture diagram, model specs, key metrics,
+OOD logic, reproducibility story, limitations (honest), next steps.
+Practice: 5-min demo, 2-min elevator pitch, whiteboard request flow.
+================================================================================

@@ -8,7 +8,7 @@ I0000 00:00:1793243666.996890   49620 cpu_feature_guard.cc:227] This TensorFlow 
 To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 INFO:     127.0.0.1:60184 - "GET /health HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52527 - "POST /predict HTTP/1.1" 200 OK
 INFO:     127.0.0.1:53597 - "POST /predict HTTP/1.1" 200 OK
@@ -23,3 +23,24 @@ INFO:     127.0.0.1:65389 - "POST /predict HTTP/1.1" 200 OK
 INFO:     127.0.0.1:54165 - "POST /predict HTTP/1.1" 200 OK
 INFO:     127.0.0.1:54165 - "POST /predict HTTP/1.1" 200 OK
 INFO:     127.0.0.1:49671 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49167 - "GET /species HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49167 - "GET /species HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64504 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61293 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54485 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63935 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61206 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52163 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65354 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64830 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50553 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52549 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59747 - "GET /species HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59747 - "GET /species HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56909 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51373 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61564 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52923 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56666 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64092 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56764 - "POST /predict HTTP/1.1" 200 OK
